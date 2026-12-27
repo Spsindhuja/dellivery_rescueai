@@ -82,10 +82,9 @@ The `frontend/` React folder is an unfinished earlier UI and is not used.
 
 ## Live demo
 https://dellivery-rescueai-ij83.onrender.com/ui/
-Username: ops
-Password:Topsecret:@1
+
 ## Test login
-User `ops`, password as set in `OPS_PASSWORD`.
+User `ops`, password as set in `Topsecret:@1`.
 
 ## Feature status
 Working live on Windows: TMS connection, NDR list, conversation, verified reattempt. 28 tests passed before the login, timeline, filters and chat were added.
