@@ -79,6 +79,11 @@ Dashboard: http://127.0.0.1:8000/ui/ (API docs: /docs). Tests: `cd backend && ve
 Limits: replies are rule-based (Gemini settings are unused); operator endpoints have no login, so keep it on localhost.
 The `frontend/` React folder is an unfinished earlier UI and is not used.
 
+
+## Live demo
+https://dellivery-rescueai-ij83.onrender.com/ui/
+Username: ops
+Password:Topsecret:@1
 ## Test login
 User `ops`, password as set in `OPS_PASSWORD`.
 
