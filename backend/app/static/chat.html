@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Delivery chat</title>
+<style>body{margin:0 auto;max-width:480px;height:100dvh;display:flex;flex-direction:column;font:15px/1.4 system-ui;background:#efe7de;color:#111}header{background:#075e54;color:#fff;padding:14px}#log{flex:1;overflow:auto;padding:8px;display:flex;flex-direction:column}p{margin:4px;padding:8px 12px;border-radius:10px;max-width:80%;background:#fff;align-self:flex-start}p.customer{background:#dcf8c6;align-self:flex-end}form{display:flex;gap:6px;padding:8px}input{flex:1}input,button{font:inherit;padding:10px;border-radius:20px;border:1px solid #999}</style>
+<header>Dellivery delivery help</header><div id="log"></div><form id="f"><input id="t" placeholder="Type a message" autocomplete="off" required><button>Send</button></form>
+<script>
+const awb=new URLSearchParams(location.search).get('awb'),log=document.getElementById('log'),t=document.getElementById('t');let id,seen;
+async function api(u,b){const r=await fetch(u,b&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok)throw Error();return r.json()}
+function add(c,x){const p=document.createElement('p');p.className=c;p.textContent=x;log.append(p)}
+async function load(){try{const d=await api('/api/operations/shipments/'+encodeURIComponent(awb));id=d.conversation_id;const s=JSON.stringify(d.conversation);if(s===seen)return;seen=s;log.replaceChildren();d.conversation.forEach(m=>add(m.role,m.text));log.scrollTop=log.scrollHeight}catch{if(!id)log.textContent='Start a conversation from the operations page first.'}}
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();const text=t.value;t.value='';add('customer',text);try{await api('/api/conversations/'+id+'/message',{text});seen=null;await load()}catch{add('agent','Message not sent. Please try again.')}};
+load();setInterval(load,5000);
+</script>
